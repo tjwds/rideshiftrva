@@ -130,7 +130,9 @@
     "label": "Was there anything that made meeting your goals difficult?",
     "placeholder": "Optional — share what got in the way",
     "submit": "Send Feedback",
-    "thanks": "Thanks for your feedback!"
+    "thanks": "Thanks for your feedback!",
+    "tooLong": "Please keep your feedback to {max} characters or fewer.",
+    "error": "We couldn't save your feedback. It may have already been submitted."
   },
   "rewards": {
     "unlockPrompt": "Complete your check-in to unlock",

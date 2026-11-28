@@ -77,15 +77,17 @@ model Goal {
 }
 
 model WeeklyCheckIn {
-  id           String     @id @default(auto()) @map("_id") @db.ObjectId
-  userId       String     @db.ObjectId
-  weekKey      String
-  goalSnapshot GoalItem[]
-  response     String?
-  feedback     String?
-  confirmToken String?    @unique
-  sentAt       DateTime?
-  respondedAt  DateTime?
+  id            String     @id @default(auto()) @map("_id") @db.ObjectId
+  userId        String     @db.ObjectId
+  weekKey       String
+  goalSnapshot  GoalItem[]
+  response      String?
+  feedback      String?
+  confirmToken  String?    @unique
+  // One-time token the confirm page issues so the responder can submit feedback; cleared on use.
+  feedbackToken String?
+  sentAt        DateTime?
+  respondedAt   DateTime?
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 

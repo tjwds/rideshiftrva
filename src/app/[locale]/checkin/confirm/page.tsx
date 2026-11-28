@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import crypto from "crypto";
 import { prisma } from "@/lib/prisma";
 import { sendCouponEmails } from "@/lib/email";
 import { getWeekDateRange } from "@/lib/weeks";
@@ -58,12 +59,17 @@ export default async function ConfirmPage({ params, searchParams }: Props) {
     );
   }
 
+  // One-time token that lets this responder (and no one else) attach feedback to
+  // the check-in via submitFeedback. Only the "no" page shows the feedback form.
+  const feedbackToken = response === "no" ? crypto.randomBytes(32).toString("hex") : null;
+
   await prisma.weeklyCheckIn.update({
     where: { id: checkIn.id },
     data: {
       response,
       respondedAt: new Date(),
       confirmToken: null,
+      feedbackToken,
     },
   });
 
@@ -154,7 +160,7 @@ export default async function ConfirmPage({ params, searchParams }: Props) {
               </div>
             </div>
           )}
-          <FeedbackForm checkInId={checkIn.id} />
+          {feedbackToken && <FeedbackForm checkInId={checkIn.id} feedbackToken={feedbackToken} />}
           <Link href="/goal">
             <Button className="bg-zinc-100 text-zinc-700">
               {t("changeGoals")}

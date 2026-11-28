@@ -130,7 +130,7 @@ export default async function CheckInPreviewPage({ params, searchParams }: Props
               </div>
             </div>
           )}
-          <FeedbackForm checkInId="preview" />
+          <FeedbackForm preview />
           <Link href="/goal">
             <Button className="bg-zinc-100 text-zinc-700">
               {t("changeGoals")}

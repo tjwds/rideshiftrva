@@ -130,7 +130,9 @@
     "label": "¿Hubo algo que dificultó cumplir tus metas?",
     "placeholder": "Opcional — comparte qué se interpuso",
     "submit": "Enviar comentario",
-    "thanks": "¡Gracias por tu comentario!"
+    "thanks": "¡Gracias por tu comentario!",
+    "tooLong": "Tu comentario no puede superar los {max} caracteres.",
+    "error": "No pudimos guardar tu comentario. Es posible que ya se haya enviado."
   },
   "rewards": {
     "unlockPrompt": "Completa tu verificación para desbloquear",
