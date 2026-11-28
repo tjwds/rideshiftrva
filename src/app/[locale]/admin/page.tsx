@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { requireAdmin } from "@/lib/require-admin";
 import { getCurrentWeekKey } from "@/lib/weeks";
 import { Card, CardContent } from "@heroui/react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -10,6 +11,7 @@ export default async function AdminPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  await requireAdmin();
 
   const t = await getTranslations("admin.stats");
   const weekKey = getCurrentWeekKey();

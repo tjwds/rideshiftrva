@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { requireAdmin } from "@/lib/require-admin";
 import { RewardListItem } from "@/components/admin/RewardListItem";
 import { Button } from "@heroui/react";
 import { Link } from "@/i18n/navigation";
@@ -12,6 +13,7 @@ export default async function AdminRewardsPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  await requireAdmin();
 
   const t = await getTranslations("admin.rewards");
 

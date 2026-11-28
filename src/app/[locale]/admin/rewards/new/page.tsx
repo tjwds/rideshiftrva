@@ -1,5 +1,6 @@
 import { setRequestLocale } from "next-intl/server";
 import { RewardForm } from "@/components/admin/RewardForm";
+import { requireAdmin } from "@/lib/require-admin";
 
 export default async function NewRewardPage({
   params,
@@ -8,6 +9,7 @@ export default async function NewRewardPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  await requireAdmin();
 
   return (
     <div className="flex justify-center">

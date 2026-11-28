@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { requireAdmin } from "@/lib/require-admin";
 import { redirect } from "next/navigation";
 import { RewardForm } from "@/components/admin/RewardForm";
 import { format } from "date-fns";
@@ -11,6 +12,7 @@ export default async function EditRewardPage({
 }) {
   const { locale, id } = await params;
   setRequestLocale(locale);
+  await requireAdmin();
 
   const reward = await prisma.reward.findUnique({ where: { id } });
   if (!reward) redirect("/admin/rewards");

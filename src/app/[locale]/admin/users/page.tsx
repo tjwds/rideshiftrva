@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { requireAdmin } from "@/lib/require-admin";
 import { getCurrentWeekKey } from "@/lib/weeks";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { UserListItem } from "@/components/admin/UserListItem";
@@ -10,6 +11,7 @@ export default async function AdminUsersPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  await requireAdmin();
 
   const t = await getTranslations("admin.users");
   const weekKey = getCurrentWeekKey();
