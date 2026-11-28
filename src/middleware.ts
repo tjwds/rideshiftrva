@@ -16,5 +16,7 @@ export default function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next|.*\\..*).*)"],
+  // `opengraph-image` is a root metadata route with no file extension; without
+  // this exclusion next-intl redirects it to /en/opengraph-image, which 404s.
+  matcher: ["/((?!_next|opengraph-image|.*\\..*).*)"],
 };
